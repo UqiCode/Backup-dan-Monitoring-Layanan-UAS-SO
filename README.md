@@ -1,7 +1,7 @@
 # SysGuard — Backup & Monitoring Layanan
 
 Proyek Akhir Praktikum Sistem Operasi, **Pilihan A: Backup dan Monitoring Layanan**.
-Kelas / Kelompok: [Kelas B / Kelompok ]
+Kelas / Kelompok: Kelas B / Kelompok 3
 
 ## Tujuan
 
@@ -163,6 +163,7 @@ Yang diharapkan: pemilik `sysguard`, `.ssh` berizin `drwx------`, dan `authorize
 ```bash
 sudo service nginx start
 ./source/scripts/monitor.sh nginx                  # sehat: "System health OK"
+DISK_THRESHOLD=1 ./source/scripts/monitor.sh nginx # simulasi disk penuh -> WARNING
 ./source/scripts/backup.sh                         # arsip + checksum di backups/
 LATEST=$(ls -t backups/backup_*.tar.gz | head -1)
 ./source/scripts/restore.sh "$LATEST"              # hasil di restored/data
@@ -242,7 +243,7 @@ rm -rf backups restored
 
 ## Keterbatasan
 
-- Layanan mati menghasilkan status **WARNING** (kode keluar 1). Status **CRITICAL** hanya muncul bila layanan dan disk bermasalah bersamaan. Ambang disk tetap 90% dan kondisi disk penuh tidak disimulasikan.
+- Layanan mati menghasilkan status **WARNING** (kode keluar 1). Status **CRITICAL** hanya muncul bila layanan dan disk bermasalah bersamaan. Kondisi disk penuh disimulasikan dengan mengatur DISK_THRESHOLD (DISK_THRESHOLD=1), karena disk sungguhan tidak diisi penuh demi keamanan sistem.
 - `run_backup_safe.sh` hanya memantau nginx.
 - Mematikan nginx di dalam container akan menghentikan container (nginx adalah proses utamanya). Skenario "backup dibatalkan" karena itu diuji di host; di container diuji skenario sehat.
 - Uji akses aman dilakukan dari host ke port 2222 dengan satu key. Tidak ada pembatasan percobaan login.
